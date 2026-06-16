@@ -1,0 +1,587 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* --- 1. Design Tokens & Root Variables --- */
+:root {
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Theme colors */
+    --color-bg-dark: #0f1319;
+    --color-bg-card-dark: rgba(22, 28, 38, 0.75);
+    --color-bg-card-light: rgba(255, 255, 255, 0.85);
+    
+    --color-primary: #6366f1; /* Indigo */
+    --color-primary-hover: #4f46e5;
+    --color-secondary: #a855f7; /* Purple */
+    
+    /* Neon Status Colors */
+    --color-critical: #ff4a5a;
+    --color-high: #ff9838;
+    --color-medium: #ffdb29;
+    --color-low: #10b981;
+    --color-safe: #3b82f6;
+
+    --color-text-primary-dark: #f3f4f6;
+    --color-text-secondary-dark: #9ca3af;
+    --color-text-primary-light: #1f2937;
+    --color-text-secondary-light: #4b5563;
+
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* --- 2. General Resets & Defaults --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- 3. Dynamic Background & Glows --- */
+.ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.05) 50%, rgba(0,0,0,0) 100%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+.glow-1 { top: -200px; right: -100px; }
+.glow-2 { bottom: -200px; left: -100px; }
+
+/* --- 4. Page Layout Wrapper --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* --- 5. Glassmorphism Design Utility --- */
+.glass-card {
+    background: var(--color-bg-card-dark);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    padding: 2rem;
+    transition: transform var(--transition-normal), border-color var(--transition-fast);
+}
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* --- 6. Form Fields --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary-dark);
+    margin-bottom: 0.5rem;
+}
+.form-control {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--color-text-primary-dark);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+select.form-control option {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary-dark);
+}
+
+/* --- 7. Sleek Buttons & Interactive States --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-primary-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+.btn-danger {
+    background: var(--color-critical);
+    color: white;
+}
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 74, 90, 0.4);
+}
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+/* --- 8. AI Pre-analysis Panel --- */
+.pre-analysis-box {
+    margin-top: 1rem;
+    border-radius: 10px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    transition: all var(--transition-normal);
+}
+.pre-analysis-active {
+    border-style: solid;
+    background: rgba(99, 102, 241, 0.04);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.warning-pulse {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-critical);
+    display: inline-block;
+    margin-right: 8px;
+    box-shadow: 0 0 0 0 rgba(255, 74, 90, 0.7);
+    animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 74, 90, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(255, 74, 90, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 74, 90, 0);
+    }
+}
+
+/* --- 9. Header Section --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 2rem;
+}
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.logo-icon {
+    font-size: 1.75rem;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-family: var(--font-heading);
+}
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-family: var(--font-heading);
+}
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+.nav-link {
+    color: var(--color-text-secondary-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--color-text-primary-dark);
+}
+
+/* --- 10. Severity Badges --- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.badge-critical { background: rgba(255, 74, 90, 0.15); color: var(--color-critical); border: 1px solid rgba(255, 74, 90, 0.3); }
+.badge-high { background: rgba(255, 152, 56, 0.15); color: var(--color-high); border: 1px solid rgba(255, 152, 56, 0.3); }
+.badge-medium { background: rgba(255, 219, 41, 0.15); color: var(--color-medium); border: 1px solid rgba(255, 219, 41, 0.3); }
+.badge-low { background: rgba(16, 185, 129, 0.15); color: var(--color-low); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-safe { background: rgba(59, 130, 246, 0.15); color: var(--color-safe); border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* --- 11. Multi-step Progress Timeline --- */
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin: 2rem 0;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    height: 4px;
+    width: 100%;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+.timeline-progress {
+    position: absolute;
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    height: 4px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 2;
+    transition: width 0.5s ease-in-out;
+}
+.timeline-step {
+    position: relative;
+    z-index: 3;
+    background: var(--color-bg-dark);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all var(--transition-normal);
+}
+.timeline-step.active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+    background: var(--color-primary);
+    color: white;
+}
+.timeline-step.completed {
+    border-color: var(--color-secondary);
+    background: var(--color-secondary);
+    color: white;
+}
+
+.timeline-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+.timeline-label {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary-dark);
+    text-align: center;
+    width: 80px;
+}
+.timeline-label.active {
+    color: var(--color-text-primary-dark);
+    font-weight: 600;
+}
+
+/* --- 12. Main Interactive Dashboard Grid --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+@media (max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- 13. Case Detail Sidebar --- */
+.details-sidebar {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+/* --- 14. Data Grid List --- */
+.case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.case-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.case-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+}
+.case-item.selected {
+    border-color: var(--color-primary);
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.case-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.case-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+.case-meta {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary-dark);
+}
+
+/* --- 15. Analytics Stat Cards --- */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.stat-card {
+    padding: 1.5rem;
+    text-align: center;
+}
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 30%, var(--color-text-secondary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0.5rem 0;
+}
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* --- 16. Tab Interface System --- */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 1.5rem;
+}
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary-dark);
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+.tab-btn:hover {
+    color: var(--color-text-primary-dark);
+}
+.tab-btn.active {
+    color: var(--color-primary);
+}
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+/* --- 17. SVG Dynamic Charts --- */
+.chart-container {
+    height: 200px;
+    margin-top: 1rem;
+    position: relative;
+}
+.chart-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- 18. Audit Trail View Table --- */
+.audit-table-container {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+.audit-table th {
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--glass-border);
+    color: var(--color-text-secondary-dark);
+    font-weight: 500;
+}
+.audit-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--color-text-primary-dark);
+}
+
+/* --- 19. Flagged Word Tags --- */
+.flagged-word-tag {
+    display: inline-block;
+    background: rgba(255, 74, 90, 0.1);
+    border: 1px solid rgba(255, 74, 90, 0.25);
+    color: var(--color-critical);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+/* --- 20. Modal Template UI --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.modal-container {
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.modal-body {
+    white-space: pre-wrap;
+    font-family: monospace;
+    background: #0b0d12;
+    padding: 1.5rem;
+    border-radius: 8px;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+
+/* --- 21. Multilingual Support Flags --- */
+.lang-selector {
+    display: flex;
+    gap: 0.5rem;
+}
+.lang-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--color-text-secondary-dark);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.lang-btn.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}

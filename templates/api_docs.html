@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSphere — API Documentation</title>
+    <meta name="description" content="OpenAPI-style documentation for the SafeSphere cyberbullying detection REST API.">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .endpoint-card {
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 1.25rem;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .endpoint-card:hover { border-color: rgba(255,255,255,0.15); }
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            background: rgba(255,255,255,0.02);
+            user-select: none;
+        }
+        .endpoint-header:hover { background: rgba(255,255,255,0.04); }
+        .endpoint-body {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--glass-border);
+            display: none;
+        }
+        .endpoint-body.open { display: block; }
+        .method-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            min-width: 48px;
+            text-align: center;
+        }
+        .method-get    { background: rgba(59,130,246,0.15);  color:#60a5fa; border:1px solid rgba(59,130,246,0.3); }
+        .method-post   { background: rgba(16,185,129,0.15);  color:#34d399; border:1px solid rgba(16,185,129,0.3); }
+        .method-delete { background: rgba(255,74,90,0.15);   color:#f87171; border:1px solid rgba(255,74,90,0.3);  }
+        .endpoint-path {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--color-text-primary-dark);
+        }
+        .endpoint-desc {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary-dark);
+            margin-left: auto;
+        }
+        .param-table { width:100%; border-collapse:collapse; font-size:0.875rem; margin:0.75rem 0; }
+        .param-table th { padding:0.5rem 0.75rem; border-bottom:1px solid var(--glass-border); color:var(--color-text-secondary-dark); font-weight:500; text-align:left; }
+        .param-table td { padding:0.5rem 0.75rem; border-bottom:1px solid rgba(255,255,255,0.04); }
+        code {
+            background: rgba(255,255,255,0.06);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-family: monospace;
+            color: var(--color-secondary);
+        }
+        .response-block {
+            background: #090b10;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: #a5f3fc;
+            white-space: pre;
+            overflow-x: auto;
+            margin-top: 0.75rem;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-secondary-dark);
+            margin: 1rem 0 0.5rem;
+        }
+        .chevron { transition: transform 0.2s; display:inline-block; }
+        .chevron.open { transform: rotate(90deg); }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="container">
+        <header class="navbar">
+            <div class="logo-container">
+                <span class="logo-icon">🛡</span>
+                <span class="logo-text">SafeSphere <span style="font-size:0.9rem;font-weight:400;color:var(--color-text-secondary-dark);">API Reference</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Public Portal</a>
+                <a href="/admin" class="nav-link">Admin Console</a>
+            </nav>
+        </header>
+
+        <!-- Intro -->
+        <div style="max-width:780px; margin:0 auto 3rem;">
+            <h1 style="font-size:2.25rem; margin-bottom:0.5rem;">SafeSphere REST API</h1>
+            <p style="color:var(--color-text-secondary-dark); font-size:1rem; line-height:1.6;">
+                Base URL: <code>http://localhost:5000</code> &nbsp;|&nbsp; Auth: None (MVP) &nbsp;|&nbsp; Format: <code>application/json</code>
+            </p>
+            <div style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
+                <span class="badge badge-low">v1.0.0</span>
+                <span class="badge badge-safe">OpenAPI-Compatible</span>
+                <span class="badge badge-medium">TLS 1.3 in Production</span>
+            </div>
+        </div>
+
+        <!-- Group: Public Portal -->
+        <h2 style="font-size:1.1rem; color:var(--color-text-secondary-dark); margin-bottom:1rem; border-bottom:1px solid var(--glass-border); padding-bottom:0.5rem;">PUBLIC PORTAL ENDPOINTS</h2>
+
+        <!-- GET / -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/</span>
+                <span class="endpoint-desc">Public Complaint Portal UI</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Returns the main HTML page for the public complaint filing portal. Supports multilingual (EN / Hindi) display via client-side JS.</p>
+                <div class="section-label">Response</div>
+                <div class="response-block">200 OK — text/html</div>
+            </div>
+        </div>
+
+        <!-- POST /api/pre-analysis -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-post">POST</span>
+                <span class="endpoint-path">/api/pre-analysis</span>
+                <span class="endpoint-desc">Real-time AI pre-analysis feedback</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Runs the Layer 1 NLP classifier on partial text and returns severity, abuse type, confidence score, and auto-detected tags. Designed for debounced, real-time typing analysis (called every 500 ms).</p>
+                <div class="section-label">Request Body (JSON)</div>
+                <table class="param-table">
+                    <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>description</code></td><td>string</td><td>Yes</td><td>Partial or full incident text typed by reporter</td></tr>
+                    </tbody>
+                </table>
+                <div class="section-label">Example Response</div>
+                <div class="response-block">{
+  "abuse_type": "threat",
+  "confidence": 0.94,
+  "explanation": "Text flagged as 'threat' with 94.0% confidence. Trigger keywords: kill, find.",
+  "severity": "Critical",
+  "tags": ["Threat", "English"]
+}</div>
+            </div>
+        </div>
+
+        <!-- POST /api/submit-complaint -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-post">POST</span>
+                <span class="endpoint-path">/api/submit-complaint</span>
+                <span class="endpoint-desc">File an incident report</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">
+                    Accepts a full complaint submission as <code>multipart/form-data</code>. Runs all three AI detection layers (NLP, Graph, Multimodal), assigns an SLA deadline, encrypts PII (AES-256), stores the case, and returns a tracking token.
+                </p>
+                <div class="section-label">Request Fields (multipart/form-data)</div>
+                <table class="param-table">
+                    <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>name</code></td><td>string</td><td>No</td><td>Victim full name (encrypted at rest)</td></tr>
+                        <tr><td><code>contact</code></td><td>string</td><td>No</td><td>Email or phone (encrypted at rest)</td></tr>
+                        <tr><td><code>platform</code></td><td>string</td><td>Yes</td><td>Platform where abuse occurred</td></tr>
+                        <tr><td><code>abuse_type</code></td><td>string</td><td>Yes</td><td>Self-assessed category</td></tr>
+                        <tr><td><code>description</code></td><td>string</td><td>Yes</td><td>Full incident description</td></tr>
+                        <tr><td><code>severity_self</code></td><td>string</td><td>Yes</td><td>Low / Medium / High / Critical</td></tr>
+                        <tr><td><code>evidence_links</code></td><td>string</td><td>No</td><td>Comma-separated URLs</td></tr>
+                        <tr><td><code>evidence_file</code></td><td>file</td><td>No</td><td>Screenshot or log attachment</td></tr>
+                    </tbody>
+                </table>
+                <div class="section-label">Example Response</div>
+                <div class="response-block">{
+  "success": true,
+  "tracking_token": "a1b2c3d4e5f60718",
+  "severity_ai": "High",
+  "tags": ["Harassment", "Instagram"],
+  "sla_alert": "[SLA ALERT] High severity. 2-hour response SLA active.",
+  "message": "Complaint successfully submitted and logged."
+}</div>
+            </div>
+        </div>
+
+        <!-- GET /api/cases/<token> -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/api/cases/:tracking_token</span>
+                <span class="endpoint-desc">Public case status tracker</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Fetches public-safe, read-only case lifecycle status by tracking token (no PII returned).</p>
+                <div class="section-label">URL Parameter</div>
+                <table class="param-table">
+                    <thead><tr><th>Param</th><th>Description</th></tr></thead>
+                    <tbody><tr><td><code>tracking_token</code></td><td>16-character hex token issued on submission</td></tr></tbody>
+                </table>
+                <div class="section-label">Example Response</div>
+                <div class="response-block">{
+  "id": 4,
+  "tracking_token": "a1b2c3d4e5f60718",
+  "platform": "Instagram",
+  "abuse_type": "Harassment",
+  "severity_ai": "High",
+  "status": "Under Review",
+  "created_at": "2026-06-08T07:15:00",
+  "resolved_at": null
+}</div>
+            </div>
+        </div>
+
+        <!-- Group: Admin -->
+        <h2 style="font-size:1.1rem; color:var(--color-text-secondary-dark); margin:2rem 0 1rem; border-bottom:1px solid var(--glass-border); padding-bottom:0.5rem;">ADMIN & MODERATOR ENDPOINTS</h2>
+
+        <!-- GET /api/admin/cases -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/api/admin/cases</span>
+                <span class="endpoint-desc">Moderator case queue (sorted by SLA priority)</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Returns case list sorted by severity weight (Critical → High → Medium → Low), then submission time. Supports status and severity filters.</p>
+                <div class="section-label">Query Params</div>
+                <table class="param-table">
+                    <thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>status</code></td><td>string</td><td>Filter by: Submitted, Under Review, Resolved, Dismissed</td></tr>
+                        <tr><td><code>priority</code></td><td>string</td><td>Filter by: Critical, High, Medium, Low</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- GET /api/admin/cases/:id -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/api/admin/cases/:id</span>
+                <span class="endpoint-desc">Full case dossier with decrypted PII</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Returns the full moderator view of a case including decrypted name/contact (on-the-fly Fernet decryption), AI explainability trace, tags, SLA deadline, evidence links, and moderator notes.</p>
+                <div class="section-label">Example Response (truncated)</div>
+                <div class="response-block">{
+  "id": 4,
+  "name": "Jane Doe",
+  "contact": "jane@example.com",
+  "platform": "Instagram",
+  "description": "...",
+  "severity_ai": "High",
+  "confidence_score": 0.91,
+  "explanation": "Text flagged as 'harassment'...",
+  "tags": ["Harassment", "Instagram"],
+  "sla_deadline": "2026-06-08T09:15:00",
+  "status": "Submitted"
+}</div>
+            </div>
+        </div>
+
+        <!-- POST /api/admin/action -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-post">POST</span>
+                <span class="endpoint-path">/api/admin/action</span>
+                <span class="endpoint-desc">Resolve, dismiss, or update a case</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Updates case status and appends an immutable audit log entry. If platform is Meta/Google/Twitter and status is "Resolved", a mock API takedown request is dispatched.</p>
+                <div class="section-label">Request Body (JSON)</div>
+                <table class="param-table">
+                    <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>case_id</code></td><td>integer</td><td>Yes</td><td>Database case ID</td></tr>
+                        <tr><td><code>status</code></td><td>string</td><td>Yes</td><td>Resolved | Dismissed | Under Review</td></tr>
+                        <tr><td><code>notes</code></td><td>string</td><td>Yes</td><td>Moderator resolution notes</td></tr>
+                        <tr><td><code>moderator_id</code></td><td>string</td><td>No</td><td>Defaults to Senior_Moderator_1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- POST /api/admin/escalate -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-post">POST</span>
+                <span class="endpoint-path">/api/admin/escalate</span>
+                <span class="endpoint-desc">Generate law enforcement referral package</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Compiles a structured law enforcement referral document containing victim details (decrypted), incident narrative, AI forensic trace, and compliance declaration. Logs escalation in the audit trail.</p>
+                <div class="section-label">Request Body (JSON)</div>
+                <table class="param-table">
+                    <thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>case_id</code></td><td>integer</td><td>Yes</td></tr>
+                        <tr><td><code>moderator_id</code></td><td>string</td><td>No</td></tr>
+                    </tbody>
+                </table>
+                <div class="section-label">Example Response</div>
+                <div class="response-block">{
+  "success": true,
+  "package_text": "======= SAFESPHERE LAW ENFORCEMENT REFERRAL ...",
+  "filename": "safesphere_le_referral_a1b2c3d4.txt"
+}</div>
+            </div>
+        </div>
+
+        <!-- POST /api/admin/erase-pii -->
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-post">POST</span>
+                <span class="endpoint-path">/api/admin/erase-pii</span>
+                <span class="endpoint-desc">GDPR / DPDP right-to-erasure PII purge</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Permanently overwrites encrypted name and contact fields with "ANONYMOUS". Compliant with GDPR Article 17 and India DPDP Act 2023. Action is logged in the immutable audit trail and cannot be undone.</p>
+                <div class="section-label">Request Body (JSON)</div>
+                <table class="param-table">
+                    <thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>case_id</code></td><td>integer</td><td>Yes</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Group: Analytics & Transparency -->
+        <h2 style="font-size:1.1rem; color:var(--color-text-secondary-dark); margin:2rem 0 1rem; border-bottom:1px solid var(--glass-border); padding-bottom:0.5rem;">ANALYTICS & TRANSPARENCY</h2>
+
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/api/admin/analytics</span>
+                <span class="endpoint-desc">Dashboard metrics summary</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Returns aggregated case statistics: total/resolved/pending cases, SLA violations, severity distribution, platform distribution, 7-day trend, and live AI model performance metrics (precision/recall/F1) plus bias audit results.</p>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/api/admin/audit-logs</span>
+                <span class="endpoint-desc">Full compliance audit ledger</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Returns the complete, chronological list of all system events: complaint filings, moderator decisions, GDPR erasures, and platform API dispatches. Sorted newest first.</p>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div class="endpoint-header" onclick="toggleEndpoint(this)">
+                <span class="chevron">▶</span>
+                <span class="method-badge method-get">GET</span>
+                <span class="endpoint-path">/api/transparency-report</span>
+                <span class="endpoint-desc">Public monthly transparency report</span>
+            </div>
+            <div class="endpoint-body">
+                <p style="font-size:0.875rem; color:var(--color-text-secondary-dark);">Returns a rendered HTML page containing anonymized incident statistics, platform distribution, AI model accuracy metrics, and demographic bias audit findings. Intended for public disclosure.</p>
+                <div class="section-label">Response</div>
+                <div class="response-block">200 OK — text/html (Rendered transparency report page)</div>
+            </div>
+        </div>
+
+        <footer style="margin-top:4rem; text-align:center; font-size:0.8rem; color:var(--color-text-secondary-dark); border-top:1px solid var(--glass-border); padding-top:1.5rem;">
+            SafeSphere Platform &bull; REST API v1.0 &bull; Encrypted &bull; GDPR Compliant
+        </footer>
+    </div>
+
+    <script>
+        function toggleEndpoint(header) {
+            const body = header.nextElementSibling;
+            const chevron = header.querySelector('.chevron');
+            body.classList.toggle('open');
+            chevron.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

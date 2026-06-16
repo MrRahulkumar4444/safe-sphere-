@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSphere — Moderator Dashboard</title>
+    <meta name="description" content="SafeSphere internal moderator and admin case management dashboard.">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .admin-layout { grid-template-columns: 1fr; }
+        }
+        .queue-panel { min-height: 500px; }
+        .detail-panel { position: sticky; top: 1rem; }
+        .filter-bar {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-bar select {
+            padding: 0.4rem 0.75rem;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: var(--color-text-primary-dark);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .queue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        #queueList { display: flex; flex-direction: column; gap: 0.75rem; max-height: 600px; overflow-y: auto; padding-right: 4px; }
+        #detailPanel { min-height: 200px; }
+        .text-secondary-dark { color: var(--color-text-secondary-dark); }
+        .text-danger { color: var(--color-critical); }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .sla-critical-row { border-left: 3px solid var(--color-critical) !important; }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="navbar">
+            <div class="logo-container">
+                <span class="logo-icon">🛡</span>
+                <span class="logo-text">SafeSphere <span style="font-size:0.9rem; font-weight:400; color:var(--color-text-secondary-dark);">Moderator Console</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Public Portal</a>
+                <a href="/api/docs" class="nav-link">API Docs</a>
+                <a href="/api/transparency-report" target="_blank" class="nav-link">Transparency Report</a>
+            </nav>
+            <span class="badge badge-critical" style="animation: pulse 2s infinite;">LIVE</span>
+        </header>
+
+        <!-- Dashboard Tabs -->
+        <div class="tabs" style="margin-bottom: 1.5rem;">
+            <button class="tab-btn active" data-tab="queue" id="tab-queue">📋 Case Queue</button>
+            <button class="tab-btn" data-tab="analytics" id="tab-analytics">📊 Analytics</button>
+            <button class="tab-btn" data-tab="audit" id="tab-audit">📜 Audit Trail</button>
+        </div>
+
+        <!-- ===================== TAB: CASE QUEUE ===================== -->
+        <div id="queueView" class="admin-tab-view">
+            <div class="admin-layout">
+                <!-- Left: Queue List -->
+                <div class="glass-card queue-panel">
+                    <div class="queue-header">
+                        <h2 style="font-size:1.1rem;">Active Complaints</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="loadCaseQueue()">↻ Refresh</button>
+                    </div>
+                    <div class="filter-bar">
+                        <label style="font-size:0.8rem; color:var(--color-text-secondary-dark);">Status:</label>
+                        <select id="filterStatus">
+                            <option value="">All</option>
+                            <option value="Submitted" selected>Submitted</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Dismissed">Dismissed</option>
+                        </select>
+                        <label style="font-size:0.8rem; color:var(--color-text-secondary-dark);">Priority:</label>
+                        <select id="filterPriority">
+                            <option value="">All Severities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    <div id="queueList">
+                        <div class="text-secondary-dark" style="padding:2rem; text-align:center;">Loading case queue…</div>
+                    </div>
+                </div>
+
+                <!-- Right: Case Detail Panel -->
+                <div class="detail-panel">
+                    <div id="detailPanel" class="glass-card" style="min-height:300px; display:flex; align-items:center; justify-content:center;">
+                        <div class="text-secondary-dark" style="text-align:center; padding:2rem;">
+                            <div style="font-size:2.5rem; margin-bottom:0.75rem; opacity:0.3;">🗂</div>
+                            <p>Select a case from the queue<br>to view its full dossier.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== TAB: ANALYTICS ===================== -->
+        <div id="analyticsView" class="admin-tab-view" style="display:none;">
+            <div class="stats-row" style="margin-bottom:2rem;">
+                <div class="glass-card stat-card">
+                    <div class="stat-label">Total Cases</div>
+                    <div class="stat-value" id="statTotalCases">—</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-label">Resolution Rate</div>
+                    <div class="stat-value" id="statResolutionRate">—</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-label">Pending Cases</div>
+                    <div class="stat-value" id="statPendingCases">—</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-label">SLA Violations</div>
+                    <div class="stat-value" id="statSlaViolations">—</div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                <div class="glass-card">
+                    <h3 style="margin-bottom:0.25rem;">7-Day Complaint Trend</h3>
+                    <p style="font-size:0.8rem; color:var(--color-text-secondary-dark); margin-bottom:0.5rem;">Daily count of submitted incident reports</p>
+                    <div class="chart-container" id="trendChart"></div>
+                </div>
+                <div class="glass-card">
+                    <h3 style="margin-bottom:0.25rem;">Severity Distribution</h3>
+                    <p style="font-size:0.8rem; color:var(--color-text-secondary-dark); margin-bottom:0.5rem;">Cases grouped by AI severity score</p>
+                    <div class="chart-container" id="severityChart" style="height:160px;"></div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom:0.5rem;">Platform Abuse Heatmap</h3>
+                <p style="font-size:0.8rem; color:var(--color-text-secondary-dark); margin-bottom:0.5rem;">Incident counts grouped by reporting platform</p>
+                <div id="platformChart"></div>
+            </div>
+
+            <div class="glass-card" style="margin-top:1.5rem;">
+                <h3 style="margin-bottom:1rem;">AI Model Performance Metrics</h3>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; text-align:center;" id="modelMetricsGrid">
+                    <div style="padding:1rem; background:rgba(255,255,255,0.03); border-radius:8px; border:1px solid var(--glass-border);">
+                        <div style="font-size:0.75rem; color:var(--color-text-secondary-dark); text-transform:uppercase; letter-spacing:0.05em;">Precision</div>
+                        <div id="metricPrecision" style="font-size:1.75rem; font-weight:700; font-family:var(--font-heading); color:var(--color-low); margin:0.25rem 0;">—</div>
+                    </div>
+                    <div style="padding:1rem; background:rgba(255,255,255,0.03); border-radius:8px; border:1px solid var(--glass-border);">
+                        <div style="font-size:0.75rem; color:var(--color-text-secondary-dark); text-transform:uppercase; letter-spacing:0.05em;">Recall</div>
+                        <div id="metricRecall" style="font-size:1.75rem; font-weight:700; font-family:var(--font-heading); color:var(--color-low); margin:0.25rem 0;">—</div>
+                    </div>
+                    <div style="padding:1rem; background:rgba(255,255,255,0.03); border-radius:8px; border:1px solid var(--glass-border);">
+                        <div style="font-size:0.75rem; color:var(--color-text-secondary-dark); text-transform:uppercase; letter-spacing:0.05em;">F1 Score</div>
+                        <div id="metricF1" style="font-size:1.75rem; font-weight:700; font-family:var(--font-heading); color:var(--color-primary); margin:0.25rem 0;">—</div>
+                    </div>
+                </div>
+                <div style="margin-top:1rem; padding:0.75rem; background:rgba(99,102,241,0.04); border-radius:8px; border:1px solid rgba(99,102,241,0.15); font-size:0.85rem; color:var(--color-text-secondary-dark);">
+                    <strong style="color:var(--color-text-primary-dark);">Bias Audit Status:</strong>
+                    <span id="biasAuditStatus">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== TAB: AUDIT TRAIL ===================== -->
+        <div id="auditView" class="admin-tab-view" style="display:none;">
+            <div class="glass-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <h2>Compliance Audit Trail</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="loadAuditLogs()">↻ Refresh</button>
+                </div>
+                <p style="font-size:0.85rem; color:var(--color-text-secondary-dark); margin-bottom:1.5rem;">
+                    Immutable chronological log of all moderator actions, API events, GDPR erasures, and escalations.
+                </p>
+                <div class="audit-table-container">
+                    <table class="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Actor</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditLogsBody">
+                            <tr><td colspan="4" style="text-align:center; color:var(--color-text-secondary-dark);">Loading audit ledger…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: Resolve / Dismiss ===================== -->
+    <div class="modal-overlay" id="actionModal">
+        <div class="glass-card modal-container">
+            <h3 id="actionModalTitle" style="margin-bottom:1rem;">Update Case Status</h3>
+            <div class="form-group">
+                <label class="form-label">Resolution Notes (Required)</label>
+                <textarea id="moderatorNotesInput" rows="4" class="form-control" placeholder="Describe what action was taken, evidence reviewed, and outcome of investigation…"></textarea>
+            </div>
+            <div style="display:flex; gap:0.75rem; justify-content:flex-end; margin-top:1rem;">
+                <button class="btn btn-secondary" id="cancelActionBtn">Cancel</button>
+                <button class="btn btn-primary" id="submitActionBtn">Confirm Action</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: Law Enforcement Escalation ===================== -->
+    <div class="modal-overlay" id="escalationModal">
+        <div class="glass-card modal-container" style="max-width:700px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3 style="color:var(--color-high);">🛡 Law Enforcement Referral Package</h3>
+                <button class="btn btn-secondary btn-sm" id="closeEscalationBtn">✕ Close</button>
+            </div>
+            <p style="font-size:0.85rem; color:var(--color-text-secondary-dark); margin-bottom:1rem;">
+                This package has been compiled from encrypted case data and AI forensic traces. Download and transmit securely to the appropriate law enforcement unit.
+            </p>
+            <div class="modal-body" id="escalationText"></div>
+            <div style="display:flex; gap:0.75rem; margin-top:1rem; justify-content:flex-end;">
+                <button class="btn btn-primary" id="downloadEscalationBtn">⬇ Download Package (.txt)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSphere — Cyberbullying Reporting Portal</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="container">
+        <!-- Header Navigation Bar -->
+        <header class="navbar">
+            <div class="logo-container">
+                <span class="logo-icon">🛡</span>
+                <span class="logo-text">SafeSphere</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-tab="report" data-i18n="nav_report">Report Abuse</a>
+                <a href="#" class="nav-link" data-tab="track" data-i18n="nav_track">Track Case</a>
+                <a href="#" class="nav-link" data-tab="resources" data-i18n="nav_resources">Support Resources</a>
+            </nav>
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="hi">हिन्दी</button>
+            </div>
+        </header>
+
+        <!-- Tab View 1: Submit Report -->
+        <main id="reportView" class="tab-view">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;" data-i18n="subtitle">AI-Powered Online Abuse Reporting Hub</h1>
+                <p style="color: var(--color-text-secondary-dark); font-size: 1.1rem;" data-i18n="tagline">
+                    A safe, secure, and encrypted gateway to report cross-platform cyberbullying, hate speech, threats, and harassment.
+                </p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Left: Form Card -->
+                <div class="glass-card">
+                    <h2 style="margin-bottom: 1rem;" data-i18n="form_title">File an Incident Report</h2>
+                    <p style="font-size: 0.85rem; color: var(--color-text-secondary-dark); margin-bottom: 2rem; line-height: 1.4;" data-i18n="anonymous_notice">
+                        You can file reports anonymously. If you choose not to share your name or contact details, leave those fields blank. We do not store IP logs or user details for anonymous submissions after analysis.
+                    </p>
+
+                    <form id="complaintForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label_name">Full Name (Optional)</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Jane Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label_contact">Email or Phone Number (Optional)</label>
+                            <input type="text" id="contact" name="contact" class="form-control" placeholder="e.g. jane.doe@example.com">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="label_platform">Abuse Platform</label>
+                                <select id="platform" name="platform" class="form-control">
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="Facebook">Facebook</option>
+                                    <option value="Twitter/X">Twitter/X</option>
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="Telegram">Telegram</option>
+                                    <option value="Reddit">Reddit</option>
+                                    <option value="Google/YouTube">Google/YouTube</option>
+                                    <option value="Other">Other Platform</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="label_abuse_type">Abuse Category (Your Assessment)</label>
+                                <select id="abuse_type" name="abuse_type" class="form-control">
+                                    <option value="Harassment">Harassment / Insults</option>
+                                    <option value="Hate Speech">Hate Speech / slurs</option>
+                                    <option value="Threats">Threat of Violence / Self-harm coercion</option>
+                                    <option value="Manipulation">Gaslighting / Blackmail / Doxxing</option>
+                                    <option value="General">Other Abuse</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label_description">Incident Description (Describe what happened)</label>
+                            <textarea id="description" name="description" rows="5" class="form-control" data-i18n="desc_placeholder" placeholder="Describe the incident in detail. Include what was said, how long it has been happening, and any specific details. Type here to see live AI analysis..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label_evidence">Evidence URL Links (Comma separated, optional)</label>
+                            <input type="text" id="evidence_links" name="evidence_links" class="form-control" placeholder="e.g. https://twitter.com/post/1234, https://instagram.com/p/abcd">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label_file">Attach Evidence Screenshot / Log (Optional)</label>
+                            <input type="file" id="evidence_file" name="evidence_file" class="form-control" style="padding: 0.5rem;">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="label_severity">How severe does this feel to you?</label>
+                            <select id="severity_self" name="severity_self" class="form-control">
+                                <option value="Low" data-i18n="severity_low">Low (Annoying but not threatening)</option>
+                                <option value="Medium" data-i18n="severity_medium" selected>Medium (Repeated personal attacks)</option>
+                                <option value="High" data-i18n="severity_high">High (Threats of violence, coordinate harassment)</option>
+                                <option value="Critical" data-i18n="severity_critical">Critical (Severe doxxing, active danger, self-harm coercion)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-i18n="btn_submit">Submit Report Securely</button>
+                    </form>
+                </div>
+
+                <!-- Right: Pre-analysis Assist dossier -->
+                <div class="details-sidebar">
+                    <div class="glass-card" id="preAnalysisBox">
+                        <h3 style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>⚙</span> Real-Time AI Analyzer
+                        </h3>
+                        <div id="preAnalysisContent">
+                            <p class="text-secondary-dark" style="font-size: 0.9rem; color: var(--color-text-secondary-dark);">
+                                Type in the description field to trigger live AI pre-analysis. The system evaluates toxicity layers instantly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="margin-top: 1.5rem; background: rgba(99, 102, 241, 0.03); border-color: rgba(99, 102, 241, 0.15);">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--color-primary);">Compliance Transparency</h3>
+                        <p style="font-size: 0.8rem; color: var(--color-text-secondary-dark); line-height: 1.4; margin-bottom: 1rem;">
+                            SafeSphere operates under zero PII retention rules. Data is encrypted using AES-256 blocks at rest, and all moderator auditing transactions are permanently logged.
+                        </p>
+                        <a href="/api/transparency-report" target="_blank" class="btn btn-secondary btn-sm" style="width: 100%;">View Transparency Ledger</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tab View 2: Case Tracking Dashboard -->
+        <section id="trackView" class="tab-view" style="display: none;">
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;" data-i18n="track_title">Case Tracking Terminal</h1>
+                <p style="color: var(--color-text-secondary-dark); margin-bottom: 2rem;" data-i18n="track_subtitle">Check the audit lifecycle of your submitted report.</p>
+
+                <div class="glass-card">
+                    <form id="trackingForm" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <input type="text" id="trackingTokenInput" class="form-control" placeholder="Enter your 16-character tracking token..." required style="flex-grow: 1;" data-i18n="tracking_placeholder">
+                        <button type="submit" class="btn btn-primary" data-i18n="btn_track_search">Search Case Status</button>
+                    </form>
+                    
+                    <div id="trackingStatusBox">
+                        <p class="case-meta" style="color: var(--color-text-secondary-dark);">
+                            Case tracking records are read-only and fetch direct updates from the moderation logs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab View 3: Victim Counseling and Support Resources -->
+        <section id="resourcesView" class="tab-view" style="display: none;">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 2rem;">
+                <h1 style="font-size: 2.25rem; margin-bottom: 0.5rem;" data-i18n="resources_title">Victim Counseling & Legal Aid Resources</h1>
+                <p style="color: var(--color-text-secondary-dark);" data-i18n="resources_subtitle">If you are in immediate distress, please reach out to these national helplines.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+                <div class="glass-card">
+                    <h3 style="color: var(--color-critical); margin-bottom: 0.5rem;">📞 Immediate Mental Distress Helplines</h3>
+                    <p style="font-size: 0.9rem; color: var(--color-text-secondary-dark); line-height: 1.4; margin-bottom: 1rem;">
+                        Reach out for mental health counselling, stress support, and emergency crisis intervention:
+                    </p>
+                    <ul style="font-size: 0.9rem; margin-left: 1.25rem; line-height: 1.6;">
+                        <li><strong>KIRAN Helpline (India)</strong>: 1800-599-0019 (24/7 mental health aid)</li>
+                        <li><strong>Tele-MANAS</strong>: 14416 or 1800-891-4416 (Government of India)</li>
+                        <li><strong>Vandrevala Foundation</strong>: +91 9999 666 555 (Counselling support)</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="color: var(--color-high); margin-bottom: 0.5rem;">⚖ Cyber Crime & Legal Aid Portals</h3>
+                    <p style="font-size: 0.9rem; color: var(--color-text-secondary-dark); line-height: 1.4; margin-bottom: 1rem;">
+                        Report incidents directly to cyber units or request statutory legal aid panels:
+                    </p>
+                    <ul style="font-size: 0.9rem; margin-left: 1.25rem; line-height: 1.6;">
+                        <li><strong>National Cyber Crime Portal</strong>: <a href="https://cybercrime.gov.in" target="_blank" style="color:var(--color-primary);">cybercrime.gov.in</a> (1930 Helpline)</li>
+                        <li><strong>National Commission for Women (NCW)</strong>: Report cyber harassment targeting women directly.</li>
+                        <li><strong>NALSA (National Legal Services Authority)</strong>: Free legal aid assistance panels.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; color: var(--color-text-secondary-dark); border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+            SafeSphere Platform &bull; Built for Cybersecurity & Social Safety Compliance &bull; 2026
+        </footer>
+    </div>
+
+    <script src="/static/js/portal.js"></script>
+</body>
+</html>
